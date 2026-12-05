@@ -7,25 +7,47 @@
 <meta name="description" content="홈 화면 위젯을 누르고 금액만 입력하면 끝. 수입·자산 관리 없이 쓴 돈만 가볍게 적는 가계부.">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body style="--app: #4a8f37; --app-dark: #8cc66e">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">온나무<span>owntree</span></a>
 </div></header>
 
 <main><div class="wrap">
-  <h1>얼마썼지</h1>
+  <div class="hero">
+    <img src="/assets/icon-eolmasseotji.png" alt="얼마썼지 앱 아이콘" width="72" height="72">
+    <div>
+      <h1>얼마썼지</h1>
+      <span class="badge">출시 준비 중</span>
+    </div>
+  </div>
   <p class="lead">홈 화면 위젯을 누르고 금액만 입력하면 끝.<br>수입·자산 관리 없이 쓴 돈만 가볍게 적는 가계부예요.</p>
 
-  <ul>
-    <li>위젯의 [+] 버튼 → 금액 입력 → 저장. 앱을 열지 않아도 돼요.</li>
-    <li>오늘 쓴 돈이 위젯에 바로 보여요.</li>
-    <li>주·월 합계, 지난 기간 대비, 태그별 비율 통계</li>
-    <li>회원가입 없음. 기록은 내 휴대폰에만 저장돼요.</li>
-  </ul>
+  <!-- 스크린샷: 이미지가 생기면 각 .shot 안의 글자를 <img src="..." alt="..."> 로 바꾸기 -->
+  <div class="shots" aria-label="스크린샷">
+    <div class="shot">위젯에서 바로 입력<br>스크린샷 준비 중</div>
+    <div class="shot">지출 목록<br>스크린샷 준비 중</div>
+    <div class="shot">리포트<br>스크린샷 준비 중</div>
+    <div class="shot">차트<br>스크린샷 준비 중</div>
+    <div class="shot">테마 3종<br>스크린샷 준비 중</div>
+  </div>
+
+  <h2>이런 앱이에요</h2>
+  <div class="features">
+    <div class="feature"><div class="t">위젯에서 3초 입력</div><p>위젯의 [+]를 누르고 금액만 적으면 끝. 앱을 열지 않아도 돼요. 오늘·이번 주·이번 달 합계도 위젯에 보여요.</p></div>
+    <div class="feature"><div class="t">리포트와 차트</div><p>주·월 합계와 지난 기간 비교, 태그별 비율. 몇 달 동안의 흐름은 차트로 한눈에 봐요.</p></div>
+    <div class="feature"><div class="t">내 취향대로</div><p>말랑 파스텔 · 미니멀 영수증 · 비비드 팝, 테마 3가지에 다크 모드까지.</p></div>
+  </div>
 
   <div class="btns">
-    <span class="btn">Google Play 출시 준비 중</span>
+    <span class="btn disabled">Google Play 출시 준비 중</span>
     <a class="btn" href="/eolmasseotji/privacy/">개인정보처리방침</a>
+  </div>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary>회원가입이 필요한가요?</summary><p>아니요. 설치하고 바로 쓰면 돼요. 기록은 내 휴대폰에만 저장돼요.</p></details>
+    <details><summary>휴대폰을 바꾸면 기록은요?</summary><p>설정의 백업 내보내기로 파일을 만들어 새 휴대폰에서 불러오면 돼요. Google 자동 백업이 켜져 있으면 다시 설치할 때 복원돼요.</p></details>
+    <details><summary>광고가 있나요?</summary><p>앱 화면 위쪽에 배너 광고가 있어요. 위젯과 입력창에는 광고가 없어요.</p></details>
   </div>
 
   <h2>문의</h2>
@@ -33,7 +55,7 @@
 </div></main>
 
 <footer><div class="wrap">
-  <p>상호: 온나무 (owntree)</p>
+  <p>상호: 온나무(Owntree)</p>
   <p>© 2026 온나무</p>
 </div></footer>
 </body>

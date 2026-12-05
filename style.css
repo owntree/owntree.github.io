@@ -84,3 +84,56 @@ footer p { margin: 2px 0; color: var(--ink-2); font-size: 13px; }
   h1 { font-size: 25px; }
   main { padding-top: 32px; }
 }
+
+/* ---------- 앱 카드 · 앱 소개 페이지 (2026-12 개편) ---------- */
+/* 앱마다 대표 색: <body style="--app: #색; --app-dark: #색"> */
+:root { --app: var(--accent); }
+@media (prefers-color-scheme: dark) { body[style*="--app-dark"] { --app: var(--app-dark); } }
+
+.apps { display: grid; gap: 12px; }
+.appcard {
+  display: flex; align-items: center; gap: 16px; background: var(--surface);
+  border: 1px solid var(--line); border-left: 4px solid var(--app, var(--accent));
+  border-radius: 16px; padding: 16px 18px; text-decoration: none; color: inherit;
+}
+a.appcard:hover { border-color: var(--app, var(--accent)); }
+.appcard img, .hero img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.appcard .name { font-weight: 700; font-size: 18px; }
+.appcard .desc { color: var(--ink-2); margin-top: 2px; font-size: 15px; }
+
+.hero { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.hero img { width: 72px; height: 72px; border-radius: 18px; }
+.hero h1 { margin: 0; }
+.hero .badge { margin-left: 0; margin-top: 4px; background: color-mix(in srgb, var(--app) 14%, transparent); color: var(--app); }
+
+/* 스크린샷 자리: 휴대폰에선 옆으로 넘겨 보기. 이미지가 생기면 .shot 안에 <img> */
+.shots {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 2px 12px; margin: 8px 0 0;
+}
+.shot {
+  flex: 0 0 180px; aspect-ratio: 9 / 19.5; scroll-snap-align: start;
+  border: 1.5px dashed var(--line); border-radius: 22px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: var(--ink-2); font-size: 13px; padding: 12px;
+}
+.shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+
+.features { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 8px 0; } /* 한 줄에 하나씩 (폰·컴퓨터 같음) */
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.feature .t { font-weight: 700; margin-bottom: 4px; }
+.feature .t::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--app); margin-right: 8px; vertical-align: 2px;
+}
+.feature p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq details p { margin: 8px 0 0; color: var(--ink-2); }
+.btn.app { background: var(--app); border-color: var(--app); color: #fff; }
+.btn.disabled { color: var(--ink-2); }
+.appcard .badge { background: color-mix(in srgb, var(--app) 14%, transparent); color: var(--app); }
+.nowrap { white-space: nowrap; }
+/* 컴퓨터: 스크린샷 4장이 한 화면에 (5장 이상은 옆으로 넘김) */
+@media (min-width: 760px) { .shot { flex-basis: calc((100% - 36px) / 4); } }
