@@ -4,8 +4,8 @@
   --ink: #23271f;
   --ink-2: #5b6156;
   --line: #e6e3da;
-  --accent: #4a8f37;
-  --accent-soft: #eaf3e4;
+  --accent: #577d3e;   /* 회사 잔디색 (로고와 같음) */
+  --accent-soft: #eef3e6;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -15,8 +15,8 @@
     --ink: #ecede6;
     --ink-2: #a8ad9f;
     --line: #33372f;
-    --accent: #8cc66e;
-    --accent-soft: #26301f;
+    --accent: #b5d68f;
+    --accent-soft: #283120;
     color-scheme: dark;
   }
 }
@@ -88,7 +88,8 @@ footer p { margin: 2px 0; color: var(--ink-2); font-size: 13px; }
 /* ---------- 앱 카드 · 앱 소개 페이지 (2026-12 개편) ---------- */
 /* 앱마다 대표 색: <body style="--app: #색; --app-dark: #색"> */
 :root { --app: var(--accent); }
-@media (prefers-color-scheme: dark) { body[style*="--app-dark"] { --app: var(--app-dark); } }
+/* 요소에 직접 쓴 --app보다 우선해야 해서 !important */
+@media (prefers-color-scheme: dark) { body[style*="--app-dark"] { --app: var(--app-dark) !important; } }
 
 .apps { display: grid; gap: 12px; }
 .appcard {
@@ -137,3 +138,14 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .nowrap { white-space: nowrap; }
 /* 컴퓨터: 스크린샷 4장이 한 화면에 (5장 이상은 옆으로 넘김) */
 @media (min-width: 760px) { .shot { flex-basis: calc((100% - 36px) / 4); } }
+
+/* ---------- 회사 로고 (2026-12-05 확정: 틈 큰 원 + 새싹, 잔디색) ---------- */
+:root { --logo: #577d3e; }
+@media (prefers-color-scheme: dark) { :root { --logo: #b5d68f; } }
+.brand { display: inline-flex; align-items: center; gap: 6px; }
+.brand .logo { width: 30px; height: 30px; color: var(--logo); flex: none; margin-left: -4px;
+  /* 원이 그림 아래쪽에 있어 눈으로는 처져 보임 → 살짝 올려 글자와 가운데 맞춤 */
+  transform: translateY(-3px); }
+.brand span { margin-left: 4px; }
+/* 앱 색이 다크 바탕에서 안 보이면(오늘도종 칠판 초록) 카드에 --app-dark를 두어 다크에서 바꿈 */
+@media (prefers-color-scheme: dark) { .appcard[style*="--app-dark"] { --app: var(--app-dark) !important; } }
