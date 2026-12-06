@@ -135,10 +135,10 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .btn.app { background: var(--app); border-color: var(--app); color: #fff; }
 .btn.disabled { color: var(--ink-2); }
 .appcard .badge { background: color-mix(in srgb, var(--app) 14%, transparent); color: var(--app); }
-/* 첫 화면 카드: 플랫폼별 출시 상태 (설명 아래 한 줄, 좁으면 줄바꿈) */
-.appcard .status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.appcard .status .badge { margin-left: 0; }
-.appcard .badge.muted { background: var(--line); color: var(--ink-2); }
+/* 플랫폼별 출시 상태 배지 2개 (첫 화면 카드·앱 페이지 머리말, 좁으면 줄바꿈) */
+.status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.status .badge { margin: 0; }
+.appcard .badge.muted, .hero .badge.muted { background: var(--line); color: var(--ink-2); }
 .nowrap { white-space: nowrap; }
 /* 컴퓨터: 스크린샷 4장이 한 화면에 (5장 이상은 옆으로 넘김) */
 @media (min-width: 760px) { .shot { flex-basis: calc((100% - 36px) / 4); } }
