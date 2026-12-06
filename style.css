@@ -149,3 +149,6 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .brand span { margin-left: 4px; }
 /* 앱 색이 다크 바탕에서 안 보이면(오늘도종 칠판 초록) 카드에 --app-dark를 두어 다크에서 바꿈 */
 @media (prefers-color-scheme: dark) { .appcard[style*="--app-dark"] { --app: var(--app-dark) !important; } }
+/* 실제 스크린샷(9:16, 스토어 이미지와 같은 그림) */
+.shot.has-img { aspect-ratio: 9 / 16; border: none; padding: 0; background: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10); }
+.shot.has-img img { border-radius: 22px; }
