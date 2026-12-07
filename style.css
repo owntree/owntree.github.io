@@ -156,3 +156,30 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 /* 실제 스크린샷(9:16, 스토어 이미지와 같은 그림) */
 .shot.has-img { aspect-ratio: 9 / 16; border: none; padding: 0; background: none; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10); }
 .shot.has-img img { border-radius: 22px; }
+
+/* ---------- 스크린샷 크게 보기 (viewer.js, 2026-12-07) ---------- */
+/* 누르면 화면 가득: PC는 화면 높이만큼(거의 원본 크기), 휴대폰은 화면 너비만큼 → 글자를 읽을 수 있게 */
+.shot.has-img img { cursor: zoom-in; }
+.shot.has-img img:focus-visible { outline: 3px solid var(--app, var(--accent)); outline-offset: 3px; }
+html:has(dialog.viewer[open]) { overflow: hidden; }
+dialog.viewer {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #111; color: #fff;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+dialog.viewer[open] { display: flex; }
+dialog.viewer::backdrop { background: rgba(0, 0, 0, 0.5); }
+.viewer .v-img {
+  display: block; max-width: calc(100vw - 32px); max-height: calc(100dvh - 140px);
+  width: auto; height: auto; border-radius: 18px; background: #222;
+}
+.viewer button {
+  font: inherit; font-size: 17px; font-weight: 700; color: #fff; cursor: pointer;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px; min-height: 48px; padding: 0 20px;
+}
+.viewer button:hover { background: rgba(255, 255, 255, 0.26); }
+.viewer button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.viewer .v-close { position: absolute; top: 12px; right: 12px; }
+.viewer .v-nav { display: flex; align-items: center; gap: 16px; }
+.viewer .v-count { font-size: 16px; min-width: 52px; text-align: center; }
