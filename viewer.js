@@ -6,16 +6,22 @@
   var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot.has-img img'));
   if (!imgs.length || !window.HTMLDialogElement) return;
 
+  // 영어 페이지(<html lang="en">)면 버튼 글자도 영어로
+  var en = document.documentElement.lang === 'en';
+  var T = en
+    ? { title: 'View screenshot', close: 'Close', prev: 'Prev', next: 'Next', view: 'View larger: ' }
+    : { title: '스크린샷 크게 보기', close: '닫기', prev: '이전', next: '다음', view: '크게 보기: ' };
+
   var dlg = document.createElement('dialog');
   dlg.className = 'viewer';
-  dlg.setAttribute('aria-label', '스크린샷 크게 보기');
+  dlg.setAttribute('aria-label', T.title);
   dlg.innerHTML =
-    '<button type="button" class="v-close">닫기 <span aria-hidden="true">✕</span></button>' +
+    '<button type="button" class="v-close">' + T.close + ' <span aria-hidden="true">✕</span></button>' +
     '<img class="v-img" alt="">' +
     '<div class="v-nav">' +
-    '<button type="button" class="v-prev"><span aria-hidden="true">‹</span> 이전</button>' +
+    '<button type="button" class="v-prev"><span aria-hidden="true">‹</span> ' + T.prev + '</button>' +
     '<span class="v-count" aria-live="polite"></span>' +
-    '<button type="button" class="v-next">다음 <span aria-hidden="true">›</span></button>' +
+    '<button type="button" class="v-next">' + T.next + ' <span aria-hidden="true">›</span></button>' +
     '</div>';
   document.body.appendChild(dlg);
 
@@ -77,7 +83,7 @@
   imgs.forEach(function (img, i) {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', '크게 보기: ' + img.alt);
+    img.setAttribute('aria-label', T.view + img.alt);
     img.addEventListener('click', function () { open(i); });
     img.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }

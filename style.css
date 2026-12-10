@@ -187,3 +187,8 @@ dialog.viewer::backdrop { background: rgba(0, 0, 0, 0.5); }
 .viewer .v-close { position: absolute; top: 12px; right: 12px; }
 .viewer .v-nav { display: flex; align-items: center; gap: 16px; }
 .viewer .v-count { font-size: 16px; min-width: 52px; text-align: center; }
+
+/* ---------- 언어 전환 링크 (머리말 오른쪽, 2026-12-10 영어 사이트) ---------- */
+.lang { font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none;
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.lang:hover { color: var(--accent); border-color: var(--accent); }
