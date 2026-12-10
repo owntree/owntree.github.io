@@ -139,6 +139,9 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .status .badge { margin: 0; }
 .appcard .badge.muted, .hero .badge.muted { background: var(--line); color: var(--ink-2); }
+/* 첫 화면 카드: 누르면 앱 소개로 간다는 걸 보이게 (카드 전체가 링크) */
+.appcard .more { margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--app); }
+a.appcard:hover .more { text-decoration: underline; }
 .nowrap { white-space: nowrap; }
 /* 컴퓨터: 스크린샷 4장이 한 화면에 (5장 이상은 옆으로 넘김) */
 @media (min-width: 760px) { .shot { flex-basis: calc((100% - 36px) / 4); } }
