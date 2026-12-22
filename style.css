@@ -192,3 +192,19 @@ dialog.viewer::backdrop { background: rgba(0, 0, 0, 0.5); }
 .lang { font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none;
   padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
 .lang:hover { color: var(--accent); border-color: var(--accent); }
+.langs { display: flex; gap: 6px; }
+.lang, .brand { white-space: nowrap; }
+@media (max-width: 480px) { .lang { font-size: 13px; padding: 5px 10px; } }
+@media (max-width: 350px) { .brand span { display: none; } } /* 아주 좁은 폰: 언어 버튼 2개 자리 */
+
+/* ---------- 일본어 사이트 (2026-12-22) ---------- */
+/* 일본어는 띄어쓰기가 없어 keep-all이면 줄이 이상하게 끊김. auto-phrase는 되는 브라우저에서만 어절 단위로 */
+html[lang="ja"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  word-break: normal; line-break: strict;
+}
+html[lang="ja"] :is(h1, h2, .lead, .desc, .t, summary) { word-break: auto-phrase; }
+
+/* 영어·일본어 맨 아래 AI 번역 안내 */
+footer .ai-note { margin-top: 10px; font-size: 12px; }
