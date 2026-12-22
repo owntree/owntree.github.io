@@ -6,11 +6,12 @@
   var imgs = Array.prototype.slice.call(document.querySelectorAll('.shot.has-img img'));
   if (!imgs.length || !window.HTMLDialogElement) return;
 
-  // 영어 페이지(<html lang="en">)면 버튼 글자도 영어로
-  var en = document.documentElement.lang === 'en';
-  var T = en
-    ? { title: 'View screenshot', close: 'Close', prev: 'Prev', next: 'Next', view: 'View larger: ' }
-    : { title: '스크린샷 크게 보기', close: '닫기', prev: '이전', next: '다음', view: '크게 보기: ' };
+  // 영어·일본어 페이지(<html lang="en|ja">)면 버튼 글자도 그 언어로
+  var T = {
+    en: { title: 'View screenshot', close: 'Close', prev: 'Prev', next: 'Next', view: 'View larger: ' },
+    ja: { title: 'スクリーンショットを拡大', close: '閉じる', prev: '前へ', next: '次へ', view: '拡大表示：' }
+  }[document.documentElement.lang] ||
+    { title: '스크린샷 크게 보기', close: '닫기', prev: '이전', next: '다음', view: '크게 보기: ' };
 
   var dlg = document.createElement('dialog');
   dlg.className = 'viewer';
