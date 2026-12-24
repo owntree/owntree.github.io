@@ -213,7 +213,7 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 .notice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
 .notice-head img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
 .notice-head h1 { margin: 0; }
-.notice-head .app-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--app); }
+.notice-head .app-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
 .notices { margin-top: 24px; }
 .notice { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; scroll-margin-top: 16px; }
 .notice .meta { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--ink-2); }
