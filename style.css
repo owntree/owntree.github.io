@@ -208,3 +208,20 @@ html[lang="ja"] :is(h1, h2, .lead, .desc, .t, summary) { word-break: auto-phrase
 
 /* 영어·일본어 맨 아래 AI 번역 안내 */
 footer .ai-note { margin-top: 10px; font-size: 12px; }
+
+/* ---------- 앱별 공지 페이지 (<앱>/notice/, 앱 설정의 공지사항 메뉴에서도 열림, 2026-12-24) ---------- */
+.notice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.notice-head img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.notice-head h1 { margin: 0; }
+.notice-head .app-name { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--app); }
+.notices { margin-top: 24px; }
+.notice { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; scroll-margin-top: 16px; }
+.notice .meta { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--ink-2); }
+.notice .badge { margin: 0; background: color-mix(in srgb, var(--app) 14%, transparent); color: var(--app); }
+.notice h2 { margin: 8px 0 6px; font-size: 18px; line-height: 1.45; }
+.notice p { margin: 0 0 8px; }
+.notice ul { margin: 0 0 8px; padding-left: 20px; }
+.notice > :last-child { margin-bottom: 0; }
+.notices-empty { margin: 0; padding: 48px 20px; text-align: center; color: var(--ink-2); border: 1px dashed var(--line); border-radius: 16px; }
+.notice ~ .notices-empty { display: none; } /* 공지가 하나라도 있으면 숨김 */
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; font-size: 14px; }
