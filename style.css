@@ -233,3 +233,10 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 .btn.back.end { margin: 40px 0 0; }
 .in-app .btn.back { display: none; }
 @media (max-width: 480px) { .btn.back { margin-top: -12px; } }
+
+/* 지원 언어·통화 (소개 문장 바로 아래 두 줄) */
+.lead:has(+ .supports) { margin-bottom: 16px; }
+.supports { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 32px; font-size: 15px; }
+.supports dt { font-weight: 600; color: var(--ink-2); }
+.supports dd { margin: 0; }
+.appcard .langcur { color: var(--ink-2); margin-top: 4px; font-size: 13px; }
