@@ -239,3 +239,4 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 .supports { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 32px; font-size: 15px; }
 .supports dt { font-weight: 600; color: var(--ink-2); }
 .supports dd { margin: 0; }
+.appcard .langcur { color: var(--ink-2); margin-top: 4px; font-size: 13px; }
