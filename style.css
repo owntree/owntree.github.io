@@ -1,3 +1,4 @@
+/* 이 파일을 고치면 모든 페이지의 style.css?v= 숫자도 같이 바꾸기 (예전 스타일이 섞여 보이지 않게) */
 :root {
   --bg: #fbfaf6;
   --surface: #ffffff;
@@ -244,12 +245,16 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 /* 출시된 앱: 소개 페이지의 받기 버튼은 한 줄 소개 바로 아래 */
 .lead:has(+ .btns.get) { margin-bottom: 16px; }
 .btns.get { margin: 0 0 20px; }
-/* 출시된 앱의 첫 화면 카드: 카드 전체는 소개 페이지로(.more를 카드 크기로 넓힘), 받기 버튼만 스토어로 */
+/* 출시된 앱의 첫 화면 카드: 카드 전체는 소개 페이지로(.more를 카드 크기로 넓힘), 배지 크기의 받기 버튼만 스토어로 */
 .appcard.has-get { position: relative; }
 .appcard.has-get:hover { border-color: var(--app); }
-.card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
-.card-foot .btn { position: relative; z-index: 1; font-size: 15px; padding: 8px 14px; }
-.card-foot .more { margin: 0 0 0 auto; text-decoration: none; }
-.card-foot .more::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.appcard.has-get .more { display: block; text-decoration: none; }
+.appcard.has-get .more::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
 .appcard.has-get:hover .more { text-decoration: underline; }
-.card-foot:has(.btn:hover) .more { text-decoration: none; }
+.status .get {
+  position: relative; z-index: 1; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none;
+}
+.status .get::before { content: ""; position: absolute; inset: -10px -3px; } /* 누르는 자리는 조금 넓게 */
+.status .get:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) { .status .get { color: #12160f; } }
