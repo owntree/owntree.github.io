@@ -240,3 +240,16 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 .supports dt { font-weight: 600; color: var(--ink-2); }
 .supports dd { margin: 0; }
 .appcard .langcur { color: var(--ink-2); margin-top: 4px; font-size: 13px; }
+
+/* 출시된 앱: 소개 페이지의 받기 버튼은 한 줄 소개 바로 아래 */
+.lead:has(+ .btns.get) { margin-bottom: 16px; }
+.btns.get { margin: 0 0 20px; }
+/* 출시된 앱의 첫 화면 카드: 카드 전체는 소개 페이지로(.more를 카드 크기로 넓힘), 받기 버튼만 스토어로 */
+.appcard.has-get { position: relative; }
+.appcard.has-get:hover { border-color: var(--app); }
+.card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.card-foot .btn { position: relative; z-index: 1; font-size: 15px; padding: 8px 14px; }
+.card-foot .more { margin: 0 0 0 auto; text-decoration: none; }
+.card-foot .more::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.appcard.has-get:hover .more { text-decoration: underline; }
+.card-foot:has(.btn:hover) .more { text-decoration: none; }
