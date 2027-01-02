@@ -134,13 +134,17 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .faq details p { margin: 8px 0 0; color: var(--ink-2); }
 .btn.app { background: var(--app); border-color: var(--app); color: #fff; }
 .btn.disabled { color: var(--ink-2); }
-.btn.disabled.soon { border-color: var(--accent); color: var(--accent); } /* 출시 준비 중: 받기 버튼(.btn.primary)의 반전색. 미정은 회색 */
+/* 출시 상태 색은 앱마다 그 앱 색(--app). 글자로 읽기 어려운 밝은 색이면 style에 --app-ink(라이트), --app-ink-dark(다크)를 둔다 */
+.btns.get, .status { --st: var(--app-ink, var(--app)); --on-st: #fff; }
+@media (prefers-color-scheme: dark) { .btns.get, .status { --st: var(--app-ink-dark, var(--app)); --on-st: #12160f; } }
+.btns.get .btn.primary { background: var(--st); border-color: var(--st); color: var(--on-st); }
+.btn.disabled.soon { border-color: var(--st); color: var(--st); } /* 출시 준비 중: 받기 버튼의 반전색. 미정은 회색 */
 /* 플랫폼별 출시 상태 배지 2개 (첫 화면 카드, 좁으면 줄바꿈) */
 .status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .status .badge { /* 출시 준비 중·미정: .btn.disabled처럼 흰 바탕에 테두리 (테두리만큼 안쪽 여백을 줄여 크기는 같게) */
   margin: 0; padding: 1px 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
 }
-.status .badge.soon { border-color: var(--accent); color: var(--accent); } /* 출시 준비 중: 받기 배지(.get)의 반전색 */
+.status .badge.soon { border-color: var(--st); color: var(--st); } /* 출시 준비 중: 받기 배지(.get)의 반전색 */
 /* 첫 화면 카드: 누르면 앱 소개로 간다는 걸 보이게 (카드 전체가 링크) */
 .appcard > div { flex: 1; min-width: 0; } /* 글자 칸이 카드 끝까지 → '자세히 보기'를 오른쪽 끝에 */
 .appcard .more { margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--app); text-align: right; }
@@ -255,8 +259,7 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 .appcard.has-get:hover .more { text-decoration: underline; }
 .status .get {
   position: relative; z-index: 1; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px;
-  background: var(--accent); color: #fff; text-decoration: none;
+  background: var(--st); color: var(--on-st); text-decoration: none;
 }
 .status .get::before { content: ""; position: absolute; inset: -10px -3px; } /* 누르는 자리는 조금 넓게 */
 .status .get:hover { text-decoration: underline; }
-@media (prefers-color-scheme: dark) { .status .get { color: #12160f; } }
