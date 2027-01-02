@@ -106,7 +106,6 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .hero { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
 .hero img { width: 72px; height: 72px; border-radius: 18px; }
 .hero h1 { margin: 0; }
-.hero .badge { margin-left: 0; margin-top: 4px; background: color-mix(in srgb, var(--app) 14%, transparent); color: var(--app); }
 
 /* 스크린샷 자리: 휴대폰에선 옆으로 넘겨 보기. 이미지가 생기면 .shot 안에 <img> */
 .shots {
@@ -135,11 +134,13 @@ a.appcard:hover { border-color: var(--app, var(--accent)); }
 .faq details p { margin: 8px 0 0; color: var(--ink-2); }
 .btn.app { background: var(--app); border-color: var(--app); color: #fff; }
 .btn.disabled { color: var(--ink-2); }
-.appcard .badge { background: color-mix(in srgb, var(--app) 14%, transparent); color: var(--app); }
-/* 플랫폼별 출시 상태 배지 2개 (첫 화면 카드·앱 페이지 머리말, 좁으면 줄바꿈) */
+.btn.disabled.soon { border-color: var(--accent); color: var(--accent); } /* 출시 준비 중: 받기 버튼(.btn.primary)의 반전색. 미정은 회색 */
+/* 플랫폼별 출시 상태 배지 2개 (첫 화면 카드, 좁으면 줄바꿈) */
 .status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.status .badge { margin: 0; }
-.appcard .badge.muted, .hero .badge.muted { background: var(--line); color: var(--ink-2); }
+.status .badge { /* 출시 준비 중·미정: .btn.disabled처럼 흰 바탕에 테두리 (테두리만큼 안쪽 여백을 줄여 크기는 같게) */
+  margin: 0; padding: 1px 9px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+}
+.status .badge.soon { border-color: var(--accent); color: var(--accent); } /* 출시 준비 중: 받기 배지(.get)의 반전색 */
 /* 첫 화면 카드: 누르면 앱 소개로 간다는 걸 보이게 (카드 전체가 링크) */
 .appcard > div { flex: 1; min-width: 0; } /* 글자 칸이 카드 끝까지 → '자세히 보기'를 오른쪽 끝에 */
 .appcard .more { margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--app); text-align: right; }
@@ -242,9 +243,10 @@ footer .ai-note { margin-top: 10px; font-size: 12px; }
 .supports dd { margin: 0; }
 .appcard .langcur { color: var(--ink-2); margin-top: 4px; font-size: 13px; }
 
-/* 출시된 앱: 소개 페이지의 받기 버튼은 한 줄 소개 바로 아래 */
+/* 소개 페이지의 받기·출시 상태 버튼은 한 줄 소개 바로 아래 */
 .lead:has(+ .btns.get) { margin-bottom: 16px; }
-.btns.get { margin: 0 0 20px; }
+.btns.get { margin: 0 0 32px; }
+.btns.get:has(+ .supports) { margin-bottom: 20px; }
 /* 출시된 앱의 첫 화면 카드: 카드 전체는 소개 페이지로(.more를 카드 크기로 넓힘), 배지 크기의 받기 버튼만 스토어로 */
 .appcard.has-get { position: relative; }
 .appcard.has-get:hover { border-color: var(--app); }
